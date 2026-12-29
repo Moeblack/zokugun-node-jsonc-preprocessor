@@ -49,6 +49,12 @@ export function transform(input: string, types: Record<string, string>, args: Re
 		}
 	}
 
+	for(const { type } of stack) {
+		if(type === StateType.IF || type === StateType.ELSE_IF || type === StateType.ELSE) {
+			return input;
+		}
+	}
+
 	// console.log(output)
 
 	return output.join('\n');
